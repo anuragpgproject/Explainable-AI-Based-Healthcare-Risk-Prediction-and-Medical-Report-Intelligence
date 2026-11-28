@@ -1,0 +1,11 @@
+Abstract
+
+Explainable AI-Based Healthcare Risk Prediction and Medical Report Intelligence
+
+Laboratory reports are a primary source of clinical information, but they are usually issued as unstructured PDFs or scanned images, and most machine learning risk models work as black boxes. This limits their usefulness in decision-support settings, where clinicians need to know why a model produced a given prediction. This project proposes an intelligent healthcare analytics platform that converts raw medical reports into structured, interpretable risk assessments.
+
+The system has six integrated modules. An OCR and parsing pipeline extracts test names, values, units, and reference ranges from report documents. A rule-based module then normalises these parameters and flags abnormal values. Supervised models, namely Random Forest and XGBoost, estimate disease risk from the extracted biomarkers, and their probabilities are calibrated. Unsupervised clustering groups patients with similar biomarker profiles to reveal latent risk subgroups. SHAP and LIME explain predictions at both global and individual-patient levels by showing which parameters drove each outcome. Finally, a large language model produces a plain-language summary grounded only in the extracted values, abnormality flags, and top contributing features, which limits hallucination.
+
+The platform will be evaluated on predictive performance (AUROC, PR-AUC, recall, calibration), OCR extraction accuracy, the agreement between SHAP and LIME, and the factual consistency of the generated summaries. It will also measure how OCR errors propagate into prediction changes. The system is deployed as an interactive Streamlit dashboard. It is a research and decision-support prototype and is not intended for clinical diagnosis.
+
+Keywords: Explainable AI, SHAP, LIME, XGBoost, medical report OCR, clinical risk prediction, patient clustering, large language models, decision support
